@@ -95,8 +95,8 @@ SELECT * FROM pedidos;
 -- ---------------------------------------------------------------------
 SELECT clientes.nome_cliente, SUM(pedidos.total) AS total_vendas
 FROM pedidos
-INNER JOIN clientes ON ___ = ___
-GROUP BY ___;
+INNER JOIN clientes ON pedidos.id_cliente = clientes.id_cliente
+GROUP BY pedidos.id_cliente;
 
 
 -- ---------------------------------------------------------------------
@@ -105,10 +105,10 @@ GROUP BY ___;
 -- ---------------------------------------------------------------------
 SELECT produtos.nome_produto, SUM(pedidos.quantidade) AS quantidade_total
 FROM pedidos
-INNER JOIN produtos ON ___ = ___
-GROUP BY ___
-ORDER BY ___ ___
-LIMIT ___;
+INNER JOIN produtos ON pedidos.id_produto = produtos.id_produto
+GROUP BY pedidos.id_produto
+ORDER BY quantidade_total DESC
+LIMIT 1;
 
 
 -- ---------------------------------------------------------------------
@@ -117,17 +117,17 @@ LIMIT ___;
 -- ---------------------------------------------------------------------
 SELECT produtos.nome_produto, SUM(pedidos.total) AS receita_total
 FROM pedidos
-INNER JOIN produtos ON ___ = ___
-GROUP BY ___;
+INNER JOIN produtos ON pedidos.id_produto = produtos.id_produto
+GROUP BY pedidos.id_produto;
 
 
 -- ---------------------------------------------------------------------
 -- Tarefa 4
 -- Quantos pedidos foram feitos em cada data?
 -- ---------------------------------------------------------------------
-SELECT data_pedido, COUNT(___) AS total_pedidos
+SELECT data_pedido, COUNT(data_pedido) AS total_pedidos
 FROM pedidos
-GROUP BY ___;
+GROUP BY data_pedido;
 
 
 -- ---------------------------------------------------------------------
@@ -135,9 +135,9 @@ GROUP BY ___;
 -- Quais são os três principais clientes em termos de valor total de
 -- vendas?
 -- ---------------------------------------------------------------------
-SELECT clientes.nome_cliente, SUM(___) AS total_vendas
+SELECT clientes.nome_cliente, SUM(total) AS total_vendas
 FROM pedidos
 INNER JOIN clientes ON pedidos.id_cliente = clientes.id_cliente
 GROUP BY clientes.nome_cliente
 ORDER BY total_vendas DESC
-___ ___;
+LIMIT 3;
