@@ -1,4 +1,5 @@
--- USE vendas_lab2_db;
+USE vendas_lab2_db;
+-- SELECTs de conferência das tabelas a serem consultadas
 SELECT * FROM clientes;
 SELECT * FROM pedidos;
 SELECT * FROM produtos;
